@@ -102,3 +102,18 @@ $ find -type f|grep cpp
 ./treeAnalyzer/java/R009Analyzer.cpp
 ./treeAnalyzer/java/R010Analyzer.cpp
 ./Util/Util.cpp
+
+
+
+Lalr 针对的是上下文无关文法，
+java的文法要分模块去实现各个状态机,单个由Lalr实现的状态机支持的BNF容量是有限的，
+
+一旦BNF的rule的数量提高了，状态机的构建时间可能很长（通常超过），
+如何克服这一点：
+#1 状态机编译好后，构成数据直接保存到数据库，下次载入直接导入数据库，所以需要MD5编码
+#2 递归下降分析器和Lalr分析器同步开发，先定义好BNF,再实现BNF的语法制导
+
+用工厂模式实现语义分析，太繁琐，所以使用 Linux脚本辅助
+
+
+
