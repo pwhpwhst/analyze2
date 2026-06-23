@@ -1,0 +1,9 @@
+TypeParameters
+NormalClassDeclaration.Type
+NormalClassDeclaration.TypeList
+NormalClassDeclaration.'extends'
+NormalClassDeclaration.'implements'
+CompilationUnit.QualifiedIdentifier
+CompilationUnit.'package'
+CompilationUnit.'semicolon'
+CompilationUnit.ImportDeclaration

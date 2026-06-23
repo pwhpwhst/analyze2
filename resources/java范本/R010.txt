@@ -1,0 +1,132 @@
+ele_begin : TypeParameters
+TypeParameters : 'LEFT_ANGLE_BRACKET' TypeParameterList 'RIGHT_ANGLE_BRACKET'
+TypeParameterList : TypeParameter 'COMMA' TypeParameterList
+TypeParameterList : TypeParameter
+TypeParameter : AnnotationList Identifier TypeBound
+TypeParameter : Identifier TypeBound
+TypeParameter : AnnotationList Identifier
+TypeParameter : Identifier
+TypeBound : 'extends' AdditionalBoundList
+AdditionalBoundList : ClassType 'AND' AdditionalBoundList
+AdditionalBoundList : ClassType
+ReferenceType : ClassType Dims
+ReferenceType : ClassType
+ClassTypeEle : AnnotationList Identifier TypeArguments
+ClassTypeEle : Identifier TypeArguments
+ClassTypeEle : AnnotationList Identifier
+ClassTypeEle : Identifier
+ClassType : ClassTypeEle 'SPOT' ClassType
+ClassType : ClassTypeEle
+Dims : 'LEFT_BRACKET' 'RIGHT_BRACKET' Dims
+Dims : AnnotationList 'LEFT_BRACKET' 'RIGHT_BRACKET' Dims
+Dims : 'LEFT_BRACKET' 'RIGHT_BRACKET'
+Dims : AnnotationList 'LEFT_BRACKET' 'RIGHT_BRACKET'
+TypeArguments : 'LEFT_ANGLE_BRACKET' TypeArgumentList 'RIGHT_ANGLE_BRACKET'
+TypeArgumentList : TypeArgument TypeArgumentList
+TypeArgumentList : TypeArgument
+TypeArgument : ReferenceType
+TypeArgument : Wildcard
+Wildcard : AnnotationList 'QUESTION' WildcardBounds
+Wildcard : 'QUESTION' WildcardBounds
+Wildcard : AnnotationList 'QUESTION'
+Wildcard : 'QUESTION'
+WildcardBounds : 'extends' ReferenceType
+WildcardBounds : 'super' ReferenceType
+Identifier : 'IDENTIFIER'
+AnnotationList : Annotation AnnotationList
+AnnotationList : Annotation
+AnnotationContent : 'LEFT_PARENTHESES' AnnotationContentStatements 'RIGHT_PARENTHESES'
+AnnotationContentStatements : NonPARENTHESES AnnotationContentStatements
+AnnotationContentStatements : 0
+NonPARENTHESES : StatementEle
+NonPARENTHESES : 'COMMA'
+NonPARENTHESES : 'semicolon'
+NonPARENTHESES : 'LEFT_BRACE'
+NonPARENTHESES : 'LEFT_BRACKET'
+NonPARENTHESES : 'LEFT_ANGLE_BRACKET'
+NonPARENTHESES : 'RIGHT_BRACE'
+NonPARENTHESES : 'COMMA_RIGHT_BRACE'
+NonPARENTHESES : 'RIGHT_BRACKET'
+NonPARENTHESES : 'RIGHT_ANGLE_BRACKET'
+NonPARENTHESES : AnnotationContent
+StatementEle : 'IDENTIFIER'
+StatementEle : 'AND'
+StatementEle : 'AND_EQUAL'
+StatementEle : 'AT'
+StatementEle : 'AT_INTERFACE'
+StatementEle : 'BIT_AND'
+StatementEle : 'BIT_OR'
+StatementEle : 'BooleanLiteral'
+StatementEle : 'CARET'
+StatementEle : 'COLON'
+StatementEle : 'CharacterLiteral'
+StatementEle : 'DB_EQUAL'
+StatementEle : 'DIVIDE_EQUAL'
+StatementEle : 'EQUAL'
+StatementEle : 'FloatingPointLiteral'
+StatementEle : 'GT_EQUAL'
+StatementEle : 'IntegerLiteral'
+StatementEle : 'LAMBDA_TO'
+StatementEle : 'LEFT_SHIFT'
+StatementEle : 'LEFT_SHIFT_EQUAL'
+StatementEle : 'LT_EQUAL'
+StatementEle : 'MULTI_EQUAL'
+StatementEle : 'NOT_EQUAL'
+StatementEle : 'OR'
+StatementEle : 'OR_EQUAL'
+StatementEle : 'PLUS'
+StatementEle : 'PLUS_EQUAL'
+StatementEle : 'PRECENTAGE'
+StatementEle : 'PRECENTAGE_EQUAL'
+StatementEle : 'PackageOrTypeNameId'
+StatementEle : 'QUESTION'
+StatementEle : 'RIGHT_SHIFT'
+StatementEle : 'RIGHT_SHIFT2'
+StatementEle : 'RIGHT_SHIFT2_EQUAL'
+StatementEle : 'RIGHT_SHIFT_EQUAL'
+StatementEle : 'RIGTH_BRACKET'
+StatementEle : 'SLASH'
+StatementEle : 'SPOT'
+StatementEle : 'STAR'
+StatementEle : 'SUBTRACT'
+StatementEle : 'SUBTRACT_EQUAL'
+StatementEle : 'SURPRISE'
+StatementEle : 'StringLiteral'
+StatementEle : 'THREE_SPOT'
+StatementEle : 'TILDE'
+StatementEle : 'TWO_COLON'
+StatementEle : 'TWO_PLUS'
+StatementEle : 'TWO_SUBTRACT'
+StatementEle : 'TypeNameId'
+StatementEle : 'XOR_EQUAL'
+StatementEle : 'abstract'
+StatementEle : 'boolean'
+StatementEle : 'byte'
+StatementEle : 'char'
+StatementEle : 'class'
+StatementEle : 'default'
+StatementEle : 'double'
+StatementEle : 'enum'
+StatementEle : 'extends'
+StatementEle : 'final'
+StatementEle : 'float'
+StatementEle : 'implements'
+StatementEle : 'instanceof'
+StatementEle : 'int'
+StatementEle : 'interface'
+StatementEle : 'long'
+StatementEle : 'native'
+StatementEle : 'new'
+StatementEle : 'null'
+StatementEle : 'private'
+StatementEle : 'protected'
+StatementEle : 'public'
+StatementEle : 'short'
+StatementEle : 'static'
+StatementEle : 'super'
+StatementEle : 'synchronized'
+StatementEle : 'this'
+StatementEle : 'throws'
+StatementEle : 'transient'
+StatementEle : 'void'
+StatementEle : 'volatile'

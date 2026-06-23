@@ -1,0 +1,250 @@
+ele_begin : ParameterListWithParentheses
+ParameterListWithParentheses : 'LEFT_PARENTHESES' FormalParameterList 'RIGHT_PARENTHESES'
+ParameterListWithParentheses : 'LEFT_PARENTHESES' 'RIGHT_PARENTHESES'
+FormalParameterList : Parameter 'COMMA' FormalParameterList
+FormalParameterList : Parameter
+Parameter : ReceiverParameter
+Parameter : FormalParameter
+Parameter : LastFormalParameter
+VariableModifierList : 'final' VariableModifierList
+VariableModifierList : AnnotationList VariableModifierList
+VariableModifierList : 'final'
+VariableModifierList : AnnotationList
+LastFormalParameter : VariableModifierList UnannTypeL  VariableDeclaratorId
+LastFormalParameter : UnannTypeL  VariableDeclaratorId
+FormalParameter : UnannTypeL VariableDeclaratorId
+FormalParameter : VariableModifierList UnannTypeL VariableDeclaratorId
+ReceiverParameter : UnannTypeL 'this'
+ReceiverParameter : AnnotationList UnannTypeL 'this'
+ReceiverParameter : UnannTypeL Identifier 'SPOT' 'this'
+ReceiverParameter : AnnotationList UnannTypeL Identifier 'SPOT' 'this'
+VariableDeclaratorId : Identifier Dims
+VariableDeclaratorId : Identifier
+Identifier : 'IDENTIFIER'
+Dims : AnnotationList DimOrThreeSpot Dims
+Dims : DimOrThreeSpot Dims
+Dims : AnnotationList DimOrThreeSpot
+Dims : DimOrThreeSpot
+DimOrThreeSpot : 'LEFT_BRACKET' 'RIGHT_BRACKET'
+DimOrThreeSpot : 'THREE_SPOT'
+AnnotationList : Annotation AnnotationList
+AnnotationList : Annotation
+Annotation : 'AT' DetailIdentifier AnnotationContent
+Annotation : 'AT' DetailIdentifier
+DetailIdentifier : Identifier 'SPOT' DetailIdentifier
+DetailIdentifier : Identifier
+AnnotationContent : 'LEFT_PARENTHESES' AnnotationContentStatements 'RIGHT_PARENTHESES'
+AnnotationContentStatements : NonPARENTHESES AnnotationContentStatements
+AnnotationContentStatements : 0
+NonPARENTHESES : StatementEle
+NonPARENTHESES : 'COMMA'
+NonPARENTHESES : 'semicolon'
+NonPARENTHESES : 'LEFT_BRACE'
+NonPARENTHESES : 'LEFT_BRACKET'
+NonPARENTHESES : 'LEFT_ANGLE_BRACKET'
+NonPARENTHESES : 'RIGHT_BRACE'
+NonPARENTHESES : 'COMMA_RIGHT_BRACE'
+NonPARENTHESES : 'RIGHT_BRACKET'
+NonPARENTHESES : 'RIGHT_ANGLE_BRACKET'
+NonPARENTHESES : 'EQUAL'
+StatementEle : Identifier
+StatementEle : 'AND'
+StatementEle : 'AND_EQUAL'
+StatementEle : 'AT'
+StatementEle : 'AT_INTERFACE'
+StatementEle : 'BIT_AND'
+StatementEle : 'BIT_OR'
+StatementEle : 'BooleanLiteral'
+StatementEle : 'CARET'
+StatementEle : 'COLON'
+StatementEle : 'CharacterLiteral'
+StatementEle : 'DB_EQUAL'
+StatementEle : 'DIVIDE_EQUAL'
+StatementEle : 'FloatingPointLiteral'
+StatementEle : 'GT_EQUAL'
+StatementEle : 'IntegerLiteral'
+StatementEle : 'LAMBDA_TO'
+StatementEle : 'LEFT_SHIFT'
+StatementEle : 'LEFT_SHIFT_EQUAL'
+StatementEle : 'LT_EQUAL'
+StatementEle : 'MULTI_EQUAL'
+StatementEle : 'NOT_EQUAL'
+StatementEle : 'OR'
+StatementEle : 'OR_EQUAL'
+StatementEle : 'PLUS'
+StatementEle : 'PLUS_EQUAL'
+StatementEle : 'PRECENTAGE'
+StatementEle : 'PRECENTAGE_EQUAL'
+StatementEle : 'PackageOrTypeNameId'
+StatementEle : 'QUESTION'
+StatementEle : 'RIGHT_SHIFT'
+StatementEle : 'RIGHT_SHIFT2'
+StatementEle : 'RIGHT_SHIFT2_EQUAL'
+StatementEle : 'RIGHT_SHIFT_EQUAL'
+StatementEle : 'RIGTH_BRACKET'
+StatementEle : 'SLASH'
+StatementEle : 'SPOT'
+StatementEle : 'STAR'
+StatementEle : 'SUBTRACT'
+StatementEle : 'SUBTRACT_EQUAL'
+StatementEle : 'SURPRISE'
+StatementEle : 'StringLiteral'
+StatementEle : 'THREE_SPOT'
+StatementEle : 'TILDE'
+StatementEle : 'TWO_COLON'
+StatementEle : 'TWO_PLUS'
+StatementEle : 'TWO_SUBTRACT'
+StatementEle : 'TypeNameId'
+StatementEle : 'XOR_EQUAL'
+StatementEle : 'abstract'
+StatementEle : UnannPrimitiveType
+StatementEle : 'class'
+StatementEle : 'default'
+StatementEle : 'enum'
+StatementEle : 'extends'
+StatementEle : 'final'
+StatementEle : 'implements'
+StatementEle : 'instanceof'
+StatementEle : 'interface'
+StatementEle : 'native'
+StatementEle : 'new'
+StatementEle : 'null'
+StatementEle : 'private'
+StatementEle : 'protected'
+StatementEle : 'public'
+StatementEle : 'static'
+StatementEle : 'super'
+StatementEle : 'synchronized'
+StatementEle : 'this'
+StatementEle : 'throws'
+StatementEle : 'transient'
+StatementEle : 'void'
+StatementEle : 'volatile'
+TypeArguments : 'LEFT_ANGLE_BRACKET' TypeArgumentListL2 'RIGHT_SHIFT2'
+TypeArguments : 'LEFT_ANGLE_BRACKET' TypeArgumentListL1 'LEFT_ANGLE_BRACKET' 'RIGHT_SHIFT2'
+TypeArguments : 'LEFT_ANGLE_BRACKET' TypeArgumentListL1 'RIGHT_SHIFT'
+TypeArguments : 'LEFT_ANGLE_BRACKET' TypeArgumentList 'RIGHT_ANGLE_BRACKET'
+TypeArgumentListL2 : TypeArguments TypeArgumentListL2
+TypeArgumentListL2 : NonANGLE_BRACKET TypeArgumentListL2
+TypeArgumentListL2 : 'LEFT_ANGLE_BRACKET' TypeArgumentListL1
+TypeArgumentListL1 : TypeArguments TypeArgumentListL1
+TypeArgumentListL1 : NonANGLE_BRACKET TypeArgumentListL1
+TypeArgumentListL1 : 'LEFT_ANGLE_BRACKET' TypeArgumentList
+TypeArgumentList : TypeArguments TypeArgumentList
+TypeArgumentList : NonANGLE_BRACKET TypeArgumentList
+TypeArgumentList : NonANGLE_BRACKET
+NonANGLE_BRACKET : 'QUESTION'
+NonANGLE_BRACKET : 'extends'
+NonANGLE_BRACKET : 'super'
+NonANGLE_BRACKET : 'COMMA'
+NonANGLE_BRACKET : Identifier
+NonANGLE_BRACKET : UnannPrimitiveType
+NonANGLE_BRACKET : 'SPOT'
+NonANGLE_BRACKET : 'LEFT_BRACKET'
+NonANGLE_BRACKET : 'RIGHT_BRACKET'
+NonANGLE_BRACKET : TypeArguments
+UnannTypeL : UnannPrimitiveType Dims
+UnannTypeL : UnannClassOrInterfaceType Dims
+UnannTypeL : UnannPrimitiveType
+UnannTypeL : UnannClassOrInterfaceType
+UnannPrimitiveType : 'boolean'
+UnannPrimitiveType : 'byte'
+UnannPrimitiveType : 'short'
+UnannPrimitiveType : 'int'
+UnannPrimitiveType : 'long'
+UnannPrimitiveType : 'char'
+UnannPrimitiveType : 'float'
+UnannPrimitiveType : 'double'
+UnannClassOrInterfaceType : Identifier TypeArguments 'SPOT' AnnotationList UnannClassOrInterfaceType
+UnannClassOrInterfaceType : Identifier 'SPOT' AnnotationList UnannClassOrInterfaceType
+UnannClassOrInterfaceType : Identifier TypeArguments 'SPOT' UnannClassOrInterfaceType
+UnannClassOrInterfaceType : Identifier 'SPOT' UnannClassOrInterfaceType
+UnannClassOrInterfaceType : Identifier TypeArguments
+UnannClassOrInterfaceType : Identifier
+=======================================================
+sc
+s:0:'AT' : Annotation : 'AT' DetailIdentifier AnnotationContent
+r:'AT' : AnnotationList : Annotation
+sc
+r:'byte' : VariableModifierList : AnnotationList
+s:0:'byte' : UnannPrimitiveType : 'byte'
+sc
+r:'float' : VariableModifierList : AnnotationList
+s:0:'float' : UnannPrimitiveType : 'float'
+sc
+r:'IDENTIFIER' : VariableModifierList : AnnotationList
+s:0:'IDENTIFIER' : Identifier : 'IDENTIFIER'
+sc
+r:'long' : VariableModifierList : AnnotationList
+s:0:'long' : UnannPrimitiveType : 'long'
+sc
+r:'boolean' : VariableModifierList : AnnotationList
+s:0:'boolean' : UnannPrimitiveType : 'boolean'
+sc
+r:'int' : VariableModifierList : AnnotationList
+s:0:'int' : UnannPrimitiveType : 'int'
+sc
+r:'double' : VariableModifierList : AnnotationList
+s:0:'double' : UnannPrimitiveType : 'double'
+sc
+r:'char' : VariableModifierList : AnnotationList
+s:0:'char' : UnannPrimitiveType : 'char'
+sc
+r:'short' : VariableModifierList : AnnotationList
+s:0:'short' : UnannPrimitiveType : 'short'
+sc
+s:0:'LEFT_ANGLE_BRACKET' : TypeArguments : 'LEFT_ANGLE_BRACKET' TypeArgumentListL2 'RIGHT_SHIFT2'
+r:'LEFT_ANGLE_BRACKET' : TypeArgumentList : 0
+sc
+s:0:'LEFT_ANGLE_BRACKET' : TypeArguments : 'LEFT_ANGLE_BRACKET' TypeArgumentListL2 'RIGHT_SHIFT2'
+r:'LEFT_ANGLE_BRACKET' : TypeArgumentList : NonANGLE_BRACKET
+sc
+r:'boolean' : NonANGLE_BRACKET : TypeArguments
+s:0:'boolean' : UnannPrimitiveType : 'boolean'
+sc
+r:'byte' : NonANGLE_BRACKET : TypeArguments
+s:0:'byte' : UnannPrimitiveType : 'byte'
+sc
+r:'char' : NonANGLE_BRACKET : TypeArguments
+s:0:'char' : UnannPrimitiveType : 'char'
+sc
+r:'double' : NonANGLE_BRACKET : TypeArguments
+s:0:'double' : UnannPrimitiveType : 'double'
+sc
+r:'float' : NonANGLE_BRACKET : TypeArguments
+s:0:'float' : UnannPrimitiveType : 'float'
+sc
+r:'int' : NonANGLE_BRACKET : TypeArguments
+s:0:'int' : UnannPrimitiveType : 'int'
+sc
+r:'long' : NonANGLE_BRACKET : TypeArguments
+s:0:'long' : UnannPrimitiveType : 'long'
+sc
+r:'short' : NonANGLE_BRACKET : TypeArguments
+s:0:'short' : UnannPrimitiveType : 'short'
+sc
+r:'extends' : NonANGLE_BRACKET : TypeArguments
+s:0:'extends' : NonANGLE_BRACKET : 'extends'
+sc
+r:'super' : NonANGLE_BRACKET : TypeArguments
+s:0:'super' : NonANGLE_BRACKET : 'super'
+sc
+r:'QUESTION' : NonANGLE_BRACKET : TypeArguments
+s:0:'QUESTION' : NonANGLE_BRACKET : 'QUESTION'
+sc
+r:'SPOT' : NonANGLE_BRACKET : TypeArguments
+s:0:'SPOT' : NonANGLE_BRACKET : 'SPOT'
+sc
+r:'COMMA' : NonANGLE_BRACKET : TypeArguments
+s:0:'COMMA' : NonANGLE_BRACKET : 'COMMA'
+sc
+r:'RIGHT_BRACKET' : NonANGLE_BRACKET : TypeArguments
+s:0:'RIGHT_BRACKET' : NonANGLE_BRACKET : 'RIGHT_BRACKET'
+sc
+r:'LEFT_BRACKET' : NonANGLE_BRACKET : TypeArguments
+s:0:'LEFT_BRACKET' : NonANGLE_BRACKET : 'LEFT_BRACKET'
+sc
+r:'IDENTIFIER' : NonANGLE_BRACKET : TypeArguments
+s:0:'IDENTIFIER' : Identifier : 'IDENTIFIER'
+r:'LEFT_ANGLE_BRACKET' : NonANGLE_BRACKET : TypeArguments
+s:0:'LEFT_ANGLE_BRACKET' : TypeArguments : 'LEFT_ANGLE_BRACKET' TypeArgumentListL2 'RIGHT_SHIFT2'

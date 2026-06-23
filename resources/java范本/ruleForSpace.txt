@@ -1,0 +1,136 @@
+ele_begin : CompilationUnit
+-- »ù´¡  --
+Identifier : 'IDENTIFIER'
+IdentifierList : 'SPOT' Identifier IdentifierList
+IdentifierList : 0
+-- Name --
+---- CompilationUnit ------
+CompilationUnit : 0
+CompilationUnit : PackageDeclaration
+CompilationUnit : ImportDeclarationList
+CompilationUnit : PackageDeclaration ImportDeclarationList
+CompilationUnit : TypeDeclarationList
+CompilationUnit : PackageDeclaration TypeDeclarationList
+CompilationUnit : ImportDeclarationList TypeDeclarationList
+CompilationUnit : PackageDeclaration ImportDeclarationList TypeDeclarationList
+PackageDeclaration : PackageModifierList 'package' Identifier IdentifierList 'semicolon'
+PackageModifierList : PackageOrClassModifier PackageModifierList
+PackageModifierList : 0
+ClassModifierList : PackageOrClassModifier ClassModifierList
+ClassModifierList : 0
+ImportDeclarationList : ImportDeclaration ImportDeclarationList
+ImportDeclarationList : 0
+ImportDeclaration : SingleTypeImportDeclaration
+ImportDeclaration : TypeImportOnDemandDeclaration
+ImportDeclaration : SingleStaticImportDeclaration
+ImportDeclaration : StaticImportOnDemandDeclaration
+SingleTypeImportDeclaration : 'import' PackageOrTypeName 'semicolon'
+TypeImportOnDemandDeclaration : 'import' PackageOrTypeName 'SPOT' 'STAR' 'semicolon'
+SingleStaticImportDeclaration : 'import' 'static' PackageOrTypeName 'SPOT' Identifier 'semicolon'
+StaticImportOnDemandDeclaration : 'import' 'static' PackageOrTypeName 'SPOT' 'STAR' 'semicolon'
+-- Name ------
+TypeName : Identifier
+TypeName : PackageOrTypeName 'SPOT' Identifier
+PackageOrTypeName : Identifier
+PackageOrTypeName : PackageOrTypeName 'SPOT' Identifier
+-- Annotation ------
+Annotation : NormalAnnotation
+Annotation : MarkerAnnotation
+Annotation : SingleElementAnnotation
+MarkerAnnotation : 'AT' TypeName
+NormalAnnotation : 'AT' TypeName AnnotationContent
+AnnotationContent : 'LEFT_PARENTHESES' AnnotationContentStatements 'RIGHT_PARENTHESES'
+AnnotationContentStatements : AnnotationContent AnnotationContentStatements
+AnnotationContentStatements : NonPARENTHESES AnnotationContentStatements
+AnnotationContentStatements : 0
+NonPARENTHESES : 'AND'
+NonPARENTHESES : 'AT'
+NonPARENTHESES : 'AT_INTERFACE'
+NonPARENTHESES : 'BIT_AND'
+NonPARENTHESES : 'BIT_OR'
+NonPARENTHESES : 'CARET'
+NonPARENTHESES : 'COLON'
+NonPARENTHESES : 'COMMA'
+NonPARENTHESES : 'CharacterLiteral'
+NonPARENTHESES : 'DB_EQUAL'
+NonPARENTHESES : 'EQUAL'
+NonPARENTHESES : 'GT_EQUAL'
+NonPARENTHESES : 'IDENTIFIER'
+NonPARENTHESES : 'IntegerLiteral'
+NonPARENTHESES : 'LAMBDA_TO'
+NonPARENTHESES : 'LEFT_ANGLE_BRACKET'
+NonPARENTHESES : 'LEFT_BRACE'
+NonPARENTHESES : 'LEFT_BRACKET'
+NonPARENTHESES : 'LT_EQUAL'
+NonPARENTHESES : 'NOT_EQUAL'
+NonPARENTHESES : 'OR'
+NonPARENTHESES : 'PLUS'
+NonPARENTHESES : 'PRECENTAGE'
+NonPARENTHESES : 'QUESTION'
+NonPARENTHESES : 'RIGHT_ANGLE_BRACKET'
+NonPARENTHESES : 'RIGHT_BRACE'
+NonPARENTHESES : 'RIGHT_BRACKET'
+NonPARENTHESES : 'SLASH'
+NonPARENTHESES : 'SPOT'
+NonPARENTHESES : 'STAR'
+NonPARENTHESES : 'SUBTRACT'
+NonPARENTHESES : 'SURPRISE'
+NonPARENTHESES : 'StringLiteral'
+NonPARENTHESES : 'THREE_SPOT'
+NonPARENTHESES : 'TILDE'
+NonPARENTHESES : 'TWO_COLON'
+NonPARENTHESES : 'TWO_PLUS'
+NonPARENTHESES : 'TWO_SUBTRACT'
+NonPARENTHESES : 'abstract'
+NonPARENTHESES : 'boolean'
+NonPARENTHESES : 'byte'
+NonPARENTHESES : 'char'
+NonPARENTHESES : 'class'
+NonPARENTHESES : 'default'
+NonPARENTHESES : 'double'
+NonPARENTHESES : 'enum'
+NonPARENTHESES : 'extends'
+NonPARENTHESES : 'final'
+NonPARENTHESES : 'float'
+NonPARENTHESES : 'implements'
+NonPARENTHESES : 'int'
+NonPARENTHESES : 'interface'
+NonPARENTHESES : 'long'
+NonPARENTHESES : 'native'
+NonPARENTHESES : 'new'
+NonPARENTHESES : 'null'
+NonPARENTHESES : 'private'
+NonPARENTHESES : 'protected'
+NonPARENTHESES : 'public'
+NonPARENTHESES : 'semicolon'
+NonPARENTHESES : 'short'
+NonPARENTHESES : 'static'
+NonPARENTHESES : 'super'
+NonPARENTHESES : 'synchronized'
+NonPARENTHESES : 'this'
+NonPARENTHESES : 'throws'
+NonPARENTHESES : 'transient'
+NonPARENTHESES : 'void'
+NonPARENTHESES : 'volatile'
+-- TypeDeclaration ------
+TypeDeclarationList : TypeDeclaration TypeDeclarationList
+TypeDeclarationList : 0
+TypeDeclaration : ClassDeclaration
+TypeDeclaration : InterfaceDeclaration
+InterfaceDeclaration : NormalInterfaceDeclaration
+InterfaceDeclaration : AnnotationTypeDeclaration
+NormalInterfaceDeclaration : ClassModifierList 'interface' Identifier
+AnnotationTypeDeclaration : ClassModifierList 'AT_INTERFACE' Identifier
+TypeDeclaration : 'semicolon'
+ClassDeclaration : NormalClassDeclaration
+ClassDeclaration : EnumDeclaration
+NormalClassDeclaration : ClassModifierList 'class' Identifier
+NormalClassDeclaration : ClassModifierList 'enum' Identifier
+PackageOrClassModifier : Annotation
+PackageOrClassModifier : 'public'
+PackageOrClassModifier : 'protected'
+PackageOrClassModifier : 'private'
+PackageOrClassModifier : 'abstract'
+PackageOrClassModifier : 'static'
+PackageOrClassModifier : 'final'
+PackageOrClassModifier : 'strictfp'
